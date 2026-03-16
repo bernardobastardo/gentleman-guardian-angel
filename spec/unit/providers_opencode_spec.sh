@@ -17,18 +17,19 @@ Describe 'providers.sh opencode support'
   End
 
   Describe 'execute_opencode()'
-    # Mock opencode command - accepts prompt as positional argument
+    # Mock opencode command - reads prompt from stdin (piped via printf)
     opencode() {
       if [[ "$1" == "run" ]]; then
         shift # remove "run"
+        local input
+        input=$(cat)
         if [[ "${1:-}" == "--model" ]]; then
            local model="$2"
-           shift 2 # remove "--model" and model name
            echo "Run with model: $model"
-           echo "$*" # echo the prompt (remaining args)
+           echo "$input"
         else
            echo "Run default"
-           echo "$*" # echo the prompt (remaining args)
+           echo "$input"
         fi
       fi
     }
